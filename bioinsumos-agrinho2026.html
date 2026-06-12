@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bioinsumos — Agro Forte, Futuro Sustentável</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --verde-escuro: #1a3a1f;
+      --verde-medio: #2d6a35;
+      --verde-claro: #4caf50;
+      --verde-neon: #7ed957;
+      --terra: #8b5e3c;
+      --palha: #e8d5a3;
+      --creme: #f5f0e8;
+      --branco: #fafaf7;
+      --texto: #1c2b1e;
+      --cinza: #6b7c6e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--branco);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(26, 58, 31, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(126,217,87,0.2);
+      transition: all 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--verde-neon);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--palha); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--palha);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--verde-neon); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background: var(--verde-escuro);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 50%, rgba(76,175,80,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(126,217,87,0.08) 0%, transparent 60%);
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(126,217,87,0.15);
+      border: 1px solid rgba(126,217,87,0.4);
+      color: var(--verde-neon);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.08;
+      color: var(--branco);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-title em { color: var(--verde-neon); font-style: italic; }
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(245,240,232,0.7);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--verde-neon);
+      color: var(--verde-escuro);
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+    .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(126,217,87,0.35); }
+    .hero-cta svg { width: 18px; height: 18px; }
+
+    /* Ilustração hero */
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeIn 1.2s 0.4s ease both;
+    }
+    .orb-container {
+      position: relative; width: 420px; height: 420px;
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      animation: orbit linear infinite;
+    }
+    .orb-main {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle at 35% 35%, #5ec95f, #2d6a35, #1a3a1f);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      box-shadow: 0 0 80px rgba(78,196,80,0.4), inset 0 0 40px rgba(0,0,0,0.3);
+    }
+    .ring {
+      position: absolute; border-radius: 50%; border: 1px solid;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .ring-1 { width: 310px; height: 310px; border-color: rgba(126,217,87,0.25); animation: spin 12s linear infinite; }
+    .ring-2 { width: 370px; height: 370px; border-color: rgba(126,217,87,0.12); animation: spin 20s linear infinite reverse; }
+    .ring-3 { width: 420px; height: 420px; border-color: rgba(126,217,87,0.07); animation: spin 30s linear infinite; }
+    .dot {
+      position: absolute; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--verde-neon); box-shadow: 0 0 10px var(--verde-neon);
+    }
+    .dot-1 { top: -5px; left: 50%; transform: translateX(-50%); }
+    .dot-2 { bottom: -5px; left: 50%; transform: translateX(-50%); }
+    .dot-3 { left: -5px; top: 50%; transform: translateY(-50%); }
+    .icon-float {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 4s ease-in-out infinite;
+    }
+    .icon-float:nth-child(1) { top: 30px; right: 60px; animation-delay: 0s; }
+    .icon-float:nth-child(2) { bottom: 60px; right: 30px; animation-delay: 1s; }
+    .icon-float:nth-child(3) { bottom: 30px; left: 60px; animation-delay: 2s; }
+    .icon-float:nth-child(4) { top: 60px; left: 30px; animation-delay: 0.5s; }
+    .hero-stat {
+      position: absolute;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(126,217,87,0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 0.8rem 1.2rem;
+      color: white;
+      font-size: 0.8rem;
+    }
+    .hero-stat strong { display: block; font-size: 1.4rem; color: var(--verde-neon); font-family: 'Playfair Display', serif; }
+    .hero-stat-1 { top: 60px; right: 0; }
+    .hero-stat-2 { bottom: 80px; left: -20px; }
+
+    /* ─── SECTIONS COMUNS ─── */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--verde-medio);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      line-height: 1.15;
+      color: var(--verde-escuro);
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1rem; color: var(--cinza); line-height: 1.75;
+      max-width: 580px;
+    }
+
+    /* ─── O QUE SÃO ─── */
+    #oque { background: var(--creme); }
+    #oque .inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .oque-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+    .oque-card {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid rgba(45,106,53,0.1);
+      box-shadow: 0 2px 12px rgba(26,58,31,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .oque-card:hover { transform: translateX(8px); box-shadow: 0 8px 24px rgba(26,58,31,0.12); }
+    .oque-icon {
+      width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .oque-icon.verde { background: rgba(76,175,80,0.15); }
+    .oque-icon.terra { background: rgba(139,94,60,0.15); }
+    .oque-icon.azul { background: rgba(33,150,243,0.1); }
+    .oque-card h3 { font-size: 1rem; font-weight: 700; color: var(--verde-escuro); margin-bottom: 0.3rem; }
+    .oque-card p { font-size: 0.88rem; color: var(--cinza); line-height: 1.6; }
+
+    /* ─── TIPOS ─── */
+    #tipos { background: var(--verde-escuro); }
+    #tipos .section-title { color: var(--branco); }
+    #tipos .section-label { color: var(--verde-neon); }
+    #tipos .section-desc { color: rgba(245,240,232,0.65); }
+    .tipos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .tipo-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(126,217,87,0.15);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      transition: background 0.3s, transform 0.3s, border-color 0.3s;
+      cursor: default;
+    }
+    .tipo-card:hover {
+      background: rgba(126,217,87,0.08);
+      border-color: rgba(126,217,87,0.4);
+      transform: translateY(-6px);
+    }
+    .tipo-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .tipo-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; color: var(--branco);
+      margin-bottom: 0.6rem;
+    }
+    .tipo-card p { font-size: 0.88rem; color: rgba(245,240,232,0.6); line-height: 1.65; }
+    .tipo-tag {
+      display: inline-block; margin-top: 1rem;
+      background: rgba(126,217,87,0.15); color: var(--verde-neon);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+    }
+
+    /* ─── COMPARATIVO ─── */
+    #comparativo { background: var(--branco); }
+    .comp-wrapper {
+      display: grid; grid-template-columns: 1fr 60px 1fr;
+      gap: 0; margin-top: 3.5rem; align-items: start;
+    }
+    .comp-col {
+      border-radius: 20px; overflow: hidden;
+      border: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+    .comp-col.convencional { border-color: rgba(244,67,54,0.2); }
+    .comp-col.natural { border-color: rgba(76,175,80,0.3); }
+    .comp-header {
+      padding: 1.5rem 2rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .convencional .comp-header { background: rgba(244,67,54,0.08); }
+    .natural .comp-header { background: rgba(76,175,80,0.08); }
+    .comp-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+    .convencional .comp-header h3 { color: #c0392b; }
+    .natural .comp-header h3 { color: var(--verde-medio); }
+    .comp-item {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-size: 0.88rem; color: var(--cinza); line-height: 1.55;
+    }
+    .comp-item:last-child { border-bottom: none; }
+    .comp-icon { font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .vs-divider {
+      display: flex; align-items: center; justify-content: center;
+      padding-top: 80px;
+    }
+    .vs-circle {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: var(--verde-escuro); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.85rem;
+      box-shadow: 0 4px 16px rgba(26,58,31,0.3);
+    }
+
+    /* ─── DADOS/NÚMEROS ─── */
+    #dados { background: linear-gradient(135deg, var(--verde-escuro) 0%, #0f2412 100%); }
+    #dados .section-title { color: white; }
+    #dados .section-label { color: var(--verde-neon); }
+    .dados-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .dado-item {
+      text-align: center; padding: 2rem 1rem;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(126,217,87,0.12);
+    }
+    .dado-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900;
+      color: var(--verde-neon);
+      line-height: 1;
+      display: block; margin-bottom: 0.5rem;
+    }
+    .dado-label { font-size: 0.85rem; color: rgba(245,240,232,0.6); line-height: 1.5; }
+
+    /* ─── BENEFÍCIOS ─── */
+    #beneficios { background: var(--creme); }
+    .benef-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .benef-card {
+      background: white; border-radius: 20px;
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(45,106,53,0.1);
+      box-shadow: 0 2px 16px rgba(26,58,31,0.06);
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .benef-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    }
+    .benef-card.ambiental::before { background: linear-gradient(90deg, #4caf50, #7ed957); }
+    .benef-card.saude::before { background: linear-gradient(90deg, #2196f3, #00bcd4); }
+    .benef-card.economico::before { background: linear-gradient(90deg, #ff9800, #ffc107); }
+    .benef-card.social::before { background: linear-gradient(90deg, #9c27b0, #e91e63); }
+    .benef-card.solo::before { background: linear-gradient(90deg, #8b5e3c, #c8956c); }
+    .benef-card.futuro::before { background: linear-gradient(90deg, #7ed957, #2d6a35); }
+    .benef-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(26,58,31,0.12); }
+    .benef-big { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .benef-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--verde-escuro); margin-bottom: 0.6rem; }
+    .benef-card p { font-size: 0.87rem; color: var(--cinza); line-height: 1.7; }
+
+    /* ─── QUIZ ─── */
+    #quiz { background: var(--verde-escuro); }
+    #quiz .section-title { color: white; }
+    #quiz .section-label { color: var(--verde-neon); }
+    .quiz-box {
+      max-width: 720px; margin: 3rem auto 0;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(126,217,87,0.2);
+      border-radius: 24px; padding: 3rem;
+    }
+    .quiz-progress {
+      display: flex; gap: 0.4rem; margin-bottom: 2rem;
+    }
+    .quiz-bar {
+      height: 4px; flex: 1; border-radius: 100px;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.4s;
+    }
+    .quiz-bar.active { background: var(--verde-neon); }
+    .quiz-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; color: white;
+      margin-bottom: 2rem; line-height: 1.4;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.8rem; }
+    .quiz-opt {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(126,217,87,0.2);
+      color: rgba(245,240,232,0.85);
+      border-radius: 12px; padding: 1rem 1.5rem;
+      cursor: pointer; text-align: left;
+      font-size: 0.92rem; font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .quiz-opt:hover { background: rgba(126,217,87,0.1); border-color: var(--verde-neon); transform: translateX(4px); }
+    .quiz-opt.correct { background: rgba(76,175,80,0.25); border-color: #4caf50; color: white; }
+    .quiz-opt.wrong { background: rgba(244,67,54,0.2); border-color: #f44336; color: white; }
+    .quiz-opt:disabled { cursor: default; transform: none; }
+    .quiz-feedback {
+      margin-top: 1.5rem; padding: 1.2rem 1.5rem;
+      border-radius: 12px; font-size: 0.9rem; line-height: 1.6;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: rgba(76,175,80,0.15); color: #a5d6a7; border: 1px solid rgba(76,175,80,0.3); }
+    .quiz-feedback.err { background: rgba(244,67,54,0.1); color: #ef9a9a; border: 1px solid rgba(244,67,54,0.25); }
+    .quiz-next {
+      margin-top: 1.5rem;
+      background: var(--verde-neon); color: var(--verde-escuro);
+      border: none; border-radius: 100px;
+      padding: 0.85rem 2rem; font-weight: 700; font-size: 0.92rem;
+      cursor: pointer; display: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .quiz-next:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(126,217,87,0.3); }
+    .quiz-next.show { display: inline-block; }
+    .quiz-result { text-align: center; display: none; }
+    .quiz-result.show { display: block; }
+    .quiz-result .score {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; color: var(--verde-neon);
+    }
+    .quiz-result p { color: rgba(245,240,232,0.7); margin-top: 0.5rem; font-size: 1rem; }
+    .quiz-restart {
+      margin-top: 1.5rem;
+      background: transparent; border: 2px solid var(--verde-neon);
+      color: var(--verde-neon); border-radius: 100px;
+      padding: 0.8rem 2rem; font-weight: 700; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.92rem;
+      transition: background 0.2s;
+    }
+    .quiz-restart:hover { background: rgba(126,217,87,0.1); }
+
+    /* ─── PARANÁ ─── */
+    #parana { background: var(--branco); }
+    .parana-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .parana-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .parana-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      font-size: 0.92rem; color: var(--cinza); line-height: 1.65;
+    }
+    .parana-list li::before {
+      content: ''; flex-shrink: 0;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--verde-neon); margin-top: 6px;
+    }
+    .parana-highlight {
+      background: linear-gradient(135deg, rgba(76,175,80,0.08) 0%, rgba(126,217,87,0.05) 100%);
+      border: 2px solid rgba(76,175,80,0.2);
+      border-radius: 24px; padding: 3rem;
+    }
+    .parana-highlight blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-style: italic;
+      color: var(--verde-escuro); line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .parana-highlight cite { font-size: 0.82rem; color: var(--cinza); font-style: normal; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--texto);
+      color: rgba(245,240,232,0.6);
+      text-align: center;
+      padding: 3rem 5%;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+    footer strong { color: var(--verde-neon); }
+
+    /* ─── ANIMAÇÕES ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes spin {
+      from { transform: translate(-50%,-50%) rotate(0deg); }
+      to   { transform: translate(-50%,-50%) rotate(360deg); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVO ─── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; text-align: center; padding-top: 7rem; }
+      .hero-visual { display: none; }
+      #oque .inner, .parana-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .comp-wrapper { grid-template-columns: 1fr; gap: 1.5rem; }
+      .vs-divider { padding: 0; }
+      .dados-grid { grid-template-columns: repeat(2, 1fr); }
+      .benef-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">Bio<span>insumos</span></div>
+  <ul class="nav-links">
+    <li><a href="#oque">O que são</a></li>
+    <li><a href="#tipos">Tipos</a></li>
+    <li><a href="#beneficios">Benefícios</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#parana">Paraná</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-text">
+    <span class="hero-badge">Gabriel Napoleão - 1° Ano A - Colégio Estadual Professor Paulo Freire </span>
+    <span class="hero-badge">🌱 Agrinho 2026 — Agro Forte, Futuro Sustentável</span>
+    <h1 class="hero-title">
+      <em>Bioinsumos</em><br>e Defensivos<br>Naturais
+    </h1>
+    <p class="hero-subtitle">
+      A revolução silenciosa que está transformando o campo: produzir mais, preservar melhor e construir uma agricultura verdadeiramente sustentável para as próximas gerações.
+    </p>
+    <a href="#oque" class="hero-cta">
+      Explorar o conteúdo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="orb-container">
+      <div class="orb orb-main"></div>
+      <div class="ring ring-1"><div class="dot dot-1"></div></div>
+      <div class="ring ring-2"><div class="dot dot-2"></div></div>
+      <div class="ring ring-3"><div class="dot dot-3"></div></div>
+      <div class="icon-float">🦠</div>
+      <div class="icon-float">🌿</div>
+      <div class="icon-float">🐞</div>
+      <div class="icon-float">🧬</div>
+    </div>
+    <div class="hero-stat hero-stat-1">
+      <strong>40%</strong>
+      menos agrotóxico<br>com bioinsumos
+    </div>
+    <div class="hero-stat hero-stat-2">
+      <strong>R$50bi</strong>
+      mercado global<br>em 2030
+    </div>
+  </div>
+</section>
+
+<!-- ── O QUE SÃO ──────────────────────────────────── -->
+<section id="oque">
+  <div class="inner">
+    <div class="reveal">
+      <p class="section-label">Definição</p>
+      <h2 class="section-title">O que são<br>Bioinsumos?</h2>
+      <p class="section-desc">
+        Bioinsumos são produtos de origem biológica — microrganismos, extratos vegetais, minerais naturais e outros organismos vivos — utilizados na agricultura para substituir ou reduzir o uso de insumos químicos sintéticos, como agrotóxicos e fertilizantes industriais.
+      </p>
+      <br>
+      <p class="section-desc">
+        Diferente dos defensivos convencionais, que atacam pragas de forma genérica e deixam resíduos no solo e nos alimentos, os bioinsumos atuam de forma específica, respeitando o equilíbrio do ecossistema agrícola.
+      </p>
+    </div>
+    <div class="oque-cards reveal">
+      <div class="oque-card">
+        <div class="oque-icon verde">🦠</div>
+        <div>
+          <h3>Origem Biológica</h3>
+          <p>Derivados de fungos, bactérias, vírus, plantas e outros organismos naturais presentes na própria natureza.</p>
+        </div>
+      </div>
+      <div class="oque-card">
+        <div class="oque-icon terra">🌱</div>
+        <div>
+          <h3>Ação Específica</h3>
+          <p>Atuam diretamente sobre o agente-alvo (praga, doença ou deficiência nutricional) sem prejudicar o restante do ecossistema.</p>
+        </div>
+      </div>
+      <div class="oque-card">
+        <div class="oque-icon azul">♻️</div>
+        <div>
+          <h3>Baixo Impacto Ambiental</h3>
+          <p>Biodegradáveis, não acumulam resíduos tóxicos no solo, na água ou nos alimentos produzidos.</p>
+        </div>
+      </div>
+      <div class="oque-card">
+        <div class="oque-icon verde">📜</div>
+        <div>
+          <h3>Reconhecimento Legal</h3>
+          <p>No Brasil, a Lei nº 14.515/2022 regulamentou os bioinsumos, criando um marco legal que impulsionou o setor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TIPOS ──────────────────────────────────────── -->
+<section id="tipos">
+  <div class="reveal">
+    <p class="section-label">Categorias</p>
+    <h2 class="section-title" style="color:white">Principais Tipos<br>de Bioinsumos</h2>
+    <p class="section-desc">Cada categoria atua de forma diferente no agroecossistema, complementando-se para uma proteção completa e sustentável das lavouras.</p>
+  </div>
+  <div class="tipos-grid">
+    <div class="tipo-card reveal">
+      <span class="tipo-emoji">🦠</span>
+      <h3>Biofungicidas</h3>
+      <p>Fungos e bactérias benéficas que combatem doenças fúngicas nas plantas, como o Trichoderma, que protege raízes e solo contra patógenos.</p>
+      <span class="tipo-tag">Controle de doenças</span>
+    </div>
+    <div class="tipo-card reveal">
+      <span class="tipo-emoji">🐛</span>
+      <h3>Bioinseticidas</h3>
+      <p>O Bacillus thuringiensis (Bt) é o exemplo mais famoso: uma bactéria que produz proteínas letais apenas para larvas de insetos-praga, inofensiva a humanos e animais.</p>
+      <span class="tipo-tag">Controle de pragas</span>
+    </div>
+    <div class="tipo-card reveal">
+      <span class="tipo-emoji">🐞</span>
+      <h3>Controle Biológico</h3>
+      <p>Uso de predadores e parasitoides naturais, como a vespa Trichogramma, que parasita ovos de pragas como a lagarta-do-cartucho sem afetar a lavoura.</p>
+      <span class="tipo-tag">Inimigos naturais</span>
+    </div>
+    <div class="tipo-card reveal">
+      <span class="tipo-emoji">🌿</span>
+      <h3>Bioherbicidas</h3>
+      <p>Extratos de plantas e fungos específicos utilizados para controlar plantas daninhas de forma seletiva, sem contaminar o solo ou a cultura principal.</p>
+      <span class="tipo-tag">Controle de plantas daninhas</span>
+    </div>
+    <div class="tipo-card reveal">
+      <span class="tipo-emoji">🌾</span>
+      <h3>Biofertilizantes</h3>
+      <p>Microrganismos como Rhizobium e Azospirillum que fixam nitrogênio do ar diretamente no solo, reduzindo até 50% o uso de fertilizantes nitrogenados.</p>
+      <span class="tipo-tag">Nutrição de plantas</span>
+    </div>
+    <div class="tipo-card reveal">
+      <span class="tipo-emoji">🧬</span>
+      <h3>Bionematicidas</h3>
+      <p>Fungos como Purpureocillium lilacinum que parasitam e eliminam nematoides prejudiciais às raízes de culturas como soja, tomate e cenoura.</p>
+      <span class="tipo-tag">Controle de nematoides</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARATIVO ────────────────────────────────── -->
+<section id="comparativo">
+  <div class="reveal">
+    <p class="section-label">Comparativo</p>
+    <h2 class="section-title">Defensivos Convencionais<br>vs. Defensivos Naturais</h2>
+    <p class="section-desc">Entender as diferenças é o primeiro passo para escolher o caminho mais sustentável para a agricultura.</p>
+  </div>
+  <div class="comp-wrapper reveal">
+    <div class="comp-col convencional">
+      <div class="comp-header">
+        <span style="font-size:1.8rem">⚗️</span>
+        <h3>Defensivos Convencionais</h3>
+      </div>
+      <div class="comp-item"><span class="comp-icon">❌</span> Resíduos tóxicos persistem no solo por anos, afetando a microbiota e a fertilidade natural.</div>
+      <div class="comp-item"><span class="comp-icon">❌</span> Podem contaminar rios, lençóis freáticos e alimentos com substâncias cancerígenas.</div>
+      <div class="comp-item"><span class="comp-icon">❌</span> Eliminam insetos benéficos como polinizadores, abelhas e predadores naturais de pragas.</div>
+      <div class="comp-item"><span class="comp-icon">❌</span> As pragas desenvolvem resistência ao longo do tempo, exigindo doses cada vez maiores.</div>
+      <div class="comp-item"><span class="comp-icon">❌</span> Alto custo de importação — o Brasil importa mais de 70% dos princípios ativos usados.</div>
+      <div class="comp-item"><span class="comp-icon">❌</span> Exige equipamentos de proteção individual (EPI) elaborados e oferece risco ao aplicador.</div>
+    </div>
+    <div class="vs-divider"><div class="vs-circle">VS</div></div>
+    <div class="comp-col natural">
+      <div class="comp-header">
+        <span style="font-size:1.8rem">🌱</span>
+        <h3>Defensivos Naturais</h3>
+      </div>
+      <div class="comp-item"><span class="comp-icon">✅</span> Biodegradáveis, se integram ao ciclo natural sem deixar resíduos persistentes no ambiente.</div>
+      <div class="comp-item"><span class="comp-icon">✅</span> Não contaminam água, solo ou alimentos — seguros para o consumidor final.</div>
+      <div class="comp-item"><span class="comp-icon">✅</span> Seletivos: atuam apenas sobre o alvo específico, preservando a biodiversidade local.</div>
+      <div class="comp-item"><span class="comp-icon">✅</span> Menor risco de resistência, pois os mecanismos de ação são múltiplos e naturais.</div>
+      <div class="comp-item"><span class="comp-icon">✅</span> Brasil é o maior produtor de bioinsumos do mundo — tecnologia nacional e independência.</div>
+      <div class="comp-item"><span class="comp-icon">✅</span> Menor risco ao agricultor e permite acesso a mercados premium que exigem certificação orgânica.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DADOS ──────────────────────────────────────── -->
+<section id="dados">
+  <div class="reveal">
+    <p class="section-label">Números</p>
+    <h2 class="section-title">O Mercado de<br>Bioinsumos no Brasil</h2>
+  </div>
+  <div class="dados-grid">
+    <div class="dado-item reveal">
+      <span class="dado-num" data-target="4">0</span>
+      <span class="dado-label">bilhões de reais<br>movimentados em 2023<br>só no Brasil</span>
+    </div>
+    <div class="dado-item reveal">
+      <span class="dado-num" data-target="1">0</span>
+      <span class="dado-label">lugar no ranking<br>mundial de produção<br>de bioinsumos</span>
+    </div>
+    <div class="dado-item reveal">
+      <span class="dado-num" data-target="40">0</span>
+      <span class="dado-label">% de redução<br>no uso de agrotóxicos<br>com manejo integrado</span>
+    </div>
+    <div class="dado-item reveal">
+      <span class="dado-num" data-target="50">0</span>
+      <span class="dado-label">% da soja brasileira<br>usa inoculantes<br>biológicos</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFÍCIOS ─────────────────────────────────── -->
+<section id="beneficios">
+  <div class="reveal">
+    <p class="section-label">Impactos</p>
+    <h2 class="section-title">Benefícios para o<br>Campo e a Sociedade</h2>
+    <p class="section-desc">Os bioinsumos não são apenas uma solução agrícola — são uma mudança de paradigma que impacta positivamente toda a cadeia produtiva e o meio ambiente.</p>
+  </div>
+  <div class="benef-grid">
+    <div class="benef-card ambiental reveal">
+      <span class="benef-big">🌍</span>
+      <h3>Ambiental</h3>
+      <p>Redução da contaminação de solos e rios, preservação da biodiversidade e menor emissão de gases de efeito estufa na produção agrícola.</p>
+    </div>
+    <div class="benef-card saude reveal">
+      <span class="benef-big">❤️</span>
+      <h3>Saúde Humana</h3>
+      <p>Alimentos com zero ou mínimos resíduos de agrotóxicos, proteção dos agricultores durante a aplicação e segurança para comunidades rurais.</p>
+    </div>
+    <div class="benef-card economico reveal">
+      <span class="benef-big">💰</span>
+      <h3>Econômico</h3>
+      <p>Redução de custos com insumos importados, acesso a mercados orgânicos com preços premium e geração de empregos no setor biotecnológico.</p>
+    </div>
+    <div class="benef-card social reveal">
+      <span class="benef-big">👨‍👩‍👧‍👦</span>
+      <h3>Social</h3>
+      <p>Tecnologia acessível para pequenos e médios produtores, fortalecimento da agricultura familiar e segurança alimentar das populações.</p>
+    </div>
+    <div class="benef-card solo reveal">
+      <span class="benef-big">🌱</span>
+      <h3>Qualidade do Solo</h3>
+      <p>Estímulo à microbiota benéfica, aumento da matéria orgânica e melhora da estrutura do solo — benefícios que se acumulam ao longo dos anos.</p>
+    </div>
+    <div class="benef-card futuro reveal">
+      <span class="benef-big">🔬</span>
+      <h3>Inovação</h3>
+      <p>Impulso à pesquisa biotecnológica nacional, com universidades e startups brasileiras desenvolvendo soluções de ponta para a agricultura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIZ ───────────────────────────────────────── -->
+<section id="quiz">
+  <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 3rem;">
+    <p class="section-label">Teste seus conhecimentos</p>
+    <h2 class="section-title">Quiz: O quanto<br>você sabe sobre Bioinsumos?</h2>
+  </div>
+  <div class="quiz-box reveal" id="quiz-box">
+    <div class="quiz-progress" id="quiz-progress"></div>
+    <div id="quiz-question-area">
+      <p class="quiz-q" id="quiz-q"></p>
+      <div class="quiz-options" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <button class="quiz-next" id="quiz-next">Próxima pergunta →</button>
+    </div>
+    <div class="quiz-result" id="quiz-result">
+      <span class="score" id="quiz-score"></span>
+      <p id="quiz-result-msg"></p>
+      <button class="quiz-restart" onclick="startQuiz()">🔄 Jogar novamente</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARANÁ ─────────────────────────────────────── -->
+<section id="parana">
+  <div class="parana-grid">
+    <div class="reveal">
+      <p class="section-label">Destaque Nacional</p>
+      <h2 class="section-title">O Paraná como<br>referência em<br>Agro Sustentável</h2>
+      <ul class="parana-list">
+        <li>O Paraná concentra alguns dos maiores centros de pesquisa em bioinsumos do país, como a Embrapa Soja em Londrina.</li>
+        <li>20% dos produtores paranaenses já aplicam os pilares do Sistema de Plantio Direto — mais que o dobro da média nacional.</li>
+        <li>O estado é pioneiro em programas de fomento ao uso de inoculantes na soja, economizando centenas de milhões em fertilizantes nitrogenados.</li>
+        <li>Startups de agritech do Paraná desenvolvem bioinsumos a partir da biodiversidade do Cerrado e da Mata Atlântica.</li>
+        <li>O programa Agrinho conecta estudantes paranaenses com essas inovações, formando a próxima geração de agroprodutores conscientes.</li>
+      </ul>
+    </div>
+    <div class="parana-highlight reveal">
+      <blockquote>
+        "Produzir mais e preservar não são objetivos opostos — são complementares quando se tem tecnologia, conhecimento e vontade."
+      </blockquote>
+      <cite>— Princípio do Agro Forte, Futuro Sustentável • Agrinho 2026</cite>
+      <br><br>
+      <p style="font-size:0.88rem; color:var(--cinza); line-height:1.7;">
+        O equilíbrio entre produção e meio ambiente é o grande desafio da agricultura do século XXI. Os bioinsumos representam a resposta técnica e ética a esse desafio — provando que é possível alimentar o mundo sem destruir o planeta que nos alimenta.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <p><strong>Bioinsumos — Agro Forte, Futuro Sustentável</strong></p>
+  <p>Site desenvolvido para o Concurso Agrinho 2026 · Ensino Médio</p>
+  <p style="margin-top:0.5rem; font-size:0.78rem; opacity:0.5;">
+    Programa Agrinho · SEED-PR / Sistema Faep / Senar-PR
+  </p>
+</footer>
+
+<script>
+// ── SCROLL REVEAL ──────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// ── COUNTER ANIMATION ──────────────────────────────
+const counters = document.querySelectorAll('.dado-num[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = target === 1 ? 'º' : (target < 10 ? 'bi' : '%');
+      let current = 0;
+      const step = Math.ceil(target / 40);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 40);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(el => counterObserver.observe(el));
+
+// ── QUIZ ───────────────────────────────────────────
+const questions = [
+  {
+    q: "O que é o Bacillus thuringiensis (Bt)?",
+    opts: [
+      "Um fertilizante químico sintético",
+      "Uma bactéria usada como bioinseticida contra larvas de pragas",
+      "Um fungo que causa doenças nas plantas",
+      "Um agrotóxico de origem mineral"
+    ],
+    correct: 1,
+    feedback: "✅ Correto! O Bt é uma das bactérias mais utilizadas como bioinseticida no mundo. Ele produz proteínas (toxinas Cry) que são letais apenas para larvas de lepidópteros (mariposas e borboletas-praga), sendo completamente inofensivo para humanos, animais e insetos benéficos."
+  },
+  {
+    q: "Qual a principal vantagem ambiental dos bioinsumos em relação aos defensivos convencionais?",
+    opts: [
+      "São mais baratos de produzir",
+      "Agem mais rapidamente sobre as pragas",
+      "São biodegradáveis e não deixam resíduos tóxicos persistentes",
+      "Podem ser aplicados em qualquer clima"
+    ],
+    correct: 2,
+    feedback: "✅ Exato! A biodegradabilidade é a maior vantagem ambiental. Enquanto agrotóxicos sintéticos podem persistir no solo e na água por anos, os bioinsumos se decompõem naturalmente, sem acumular toxinas no ecossistema."
+  },
+  {
+    q: "O que fazem os biofertilizantes à base de Rhizobium na soja?",
+    opts: [
+      "Combatem fungos nas folhas",
+      "Fixam nitrogênio do ar no solo, reduzindo fertilizantes químicos",
+      "Repelem insetos com odor natural",
+      "Aumentam a resistência à seca"
+    ],
+    correct: 1,
+    feedback: "✅ Perfeito! A simbiose entre soja e Rhizobium é um exemplo clássico de biofertilização. As bactérias se alojam em nódulos nas raízes e fixam nitrogênio atmosférico, fornecendo nutrientes à planta. Isso permite reduzir em até 100% o uso de fertilizante nitrogenado na soja — uma economia enorme para o produtor!"
+  },
+  {
+    q: "O Brasil ocupa qual posição no ranking mundial de produção de bioinsumos?",
+    opts: [
+      "5º lugar",
+      "3º lugar",
+      "2º lugar",
+      "1º lugar"
+    ],
+    correct: 3,
+    feedback: "✅ Isso mesmo! O Brasil é o maior produtor de bioinsumos do mundo, o que representa uma grande vantagem competitiva. Isso se deve à imensa biodiversidade brasileira, que fornece microrganismos únicos para o desenvolvimento de produtos biológicos inovadores."
+  },
+  {
+    q: "O que estabelece a Lei nº 14.515/2022 no Brasil?",
+    opts: [
+      "A proibição gradual de todos os agrotóxicos",
+      "O marco legal regulatório para os bioinsumos no país",
+      "A obrigatoriedade do uso de bioinsumos em todas as culturas",
+      "A criação de um imposto sobre produtos químicos agrícolas"
+    ],
+    correct: 1,
+    feedback: "✅ Correto! A Lei dos Bioinsumos foi um marco histórico para a agricultura brasileira. Ela definiu o conceito, criou diretrizes de registro mais ágeis e fomentou pesquisa e desenvolvimento no setor, tornando o Brasil ainda mais competitivo no mercado global de produtos biológicos."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-question-area').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[currentQ];
+  document.getElementById('quiz-q').textContent = `${currentQ + 1}. ${q.q}`;
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-next').classList.remove('show');
+
+  const prog = document.getElementById('quiz-progress');
+  prog.innerHTML = questions.map((_, i) =>
+    `<div class="quiz-bar ${i <= currentQ ? 'active' : ''}"></div>`
+  ).join('');
+
+  const opts = document.getElementById('quiz-opts');
+  opts.innerHTML = q.opts.map((opt, i) =>
+    `<button class="quiz-opt" onclick="checkAnswer(${i})">${opt}</button>`
+  ).join('');
+}
+
+function checkAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.disabled = true);
+  btns[idx].classList.add(idx === q.correct ? 'correct' : 'wrong');
+  btns[q.correct].classList.add('correct');
+
+  const fb = document.getElementById('quiz-feedback');
+  if (idx === q.correct) {
+    score++;
+    fb.className = 'quiz-feedback ok show';
+    fb.textContent = q.feedback;
+  } else {
+    fb.className = 'quiz-feedback err show';
+    fb.textContent = `❌ Não desta vez. ${q.feedback}`;
+  }
+  document.getElementById('quiz-next').classList.add('show');
+  document.getElementById('quiz-next').textContent =
+    currentQ < questions.length - 1 ? 'Próxima pergunta →' : 'Ver resultado 🎉';
+}
+
+document.getElementById('quiz-next').addEventListener('click', () => {
+  currentQ++;
+  if (currentQ < questions.length) {
+    renderQuestion();
+  } else {
+    document.getElementById('quiz-question-area').style.display = 'none';
+    const result = document.getElementById('quiz-result');
+    result.classList.add('show');
+    document.getElementById('quiz-score').textContent = `${score}/${questions.length}`;
+    const msgs = [
+      "Continue estudando — cada ponto é um avanço! 🌱",
+      "Bom começo! Revise os conceitos e tente novamente. 📚",
+      "Quase lá! Você está dominando o assunto. 🌿",
+      "Muito bem! Você entende bastante sobre bioinsumos. 🌾",
+      "Perfeito! Você é um especialista em bioinsumos! 🏆"
+    ];
+    document.getElementById('quiz-result-msg').textContent = msgs[score] || msgs[4];
+  }
+});
+
+startQuiz();
+</script>
+</body>
+</html>
